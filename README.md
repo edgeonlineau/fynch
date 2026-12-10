@@ -379,6 +379,70 @@ Completing a reservation/booking in a supported widget emits `schedule_booking`.
 
 ---
 
+## Manual events
+
+For interactions fynch can't detect (a custom-built form, an AJAX flow, a chat or
+booking opened from app code), report them yourself with a gtag-style call:
+
+```js
+fynch('track', 'form_lead', { form_name: 'Quote request', lead_id: submissionId });
+fynch('track', 'click_to_call', { link_url: 'tel:+61298765432', link_text: 'Call Sydney' });
+fynch('track', 'start_chat', { provider: 'intercom' });
+```
+
+The arguments are a **command**, an **action**, and optional **params**:
+
+- **Command.** `track` is the only command today. The command comes first so others
+  (e.g. `config`) can be added later without colliding with action names.
+- **Action.** Required, and must be one of the 14 [actions](#events-reference). The
+  event is pushed as `fynch.<action>`, so existing GTM triggers pick it up unchanged.
+- **Params.** Any of the names in the [glossary](#parameter-glossary) (`provider`,
+  `form_id`, `form_name`, `lead_id`, `link_url`, `link_text`, …). Strings and finite
+  numbers are accepted; `percent_scrolled` must be a number.
+
+Manual events go through the same pipeline as detected ones — page context, the
+[`context` roll-up](#the-context-roll-up), and deduplication (pass a `lead_id` with
+`form_lead` and that lead is only ever pushed once). Two extra rules apply:
+
+- **`provider` is always namespaced**, so manual events stay distinguishable from
+  detected ones: omitted it's `manual`, and `provider: 'intercom'` becomes
+  `manual:intercom`. Filter on `fynch.provider` starting with `manual` to report them
+  separately.
+- **`link_url` gets the same privacy treatment as a detected click** —
+  `mailto:`/`tel:`/`callto:`/`sms:` links are reduced to the bare address, dropping any
+  prefilled subject or body.
+
+A misspelt command or action, or an unknown param name, logs a `[fynch]` warning to the
+console; an invalid call pushes nothing.
+
+**Calling before fynch loads.** fynch usually loads async via GTM, so a page script can
+run first. Paste this stub as early as possible in the page; it queues calls until fynch
+loads, then replays them in order (with the page context and timestamp of when fynch
+loaded):
+
+```html
+<script>
+  window.fynch =
+    window.fynch ||
+    function () {
+      (fynch.q = fynch.q || []).push(arguments);
+    };
+</script>
+```
+
+The stub is safe to include after fynch has loaded — it leaves the real function in
+place.
+
+**npm.** Bundler consumers can import it directly, with types for every action and
+param:
+
+```js
+import { fynch } from '@edgeonline/fynch';
+fynch('track', 'form_lead', { form_name: 'Quote request' });
+```
+
+---
+
 ## Parameter glossary
 
 The **Variable** column is the exact Data Layer Variable path to use in GTM. `event` is
