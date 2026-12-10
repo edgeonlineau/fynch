@@ -44,16 +44,16 @@ execute:
 <!-- jsDelivr, pinned + deferred + SRI -->
 <script
   defer
-  src="https://cdn.jsdelivr.net/npm/@edgeonline/fynch@0.3.0/dist/fynch.js"
-  integrity="sha384-vVtPv/Zvx3AnjrXoWRgwI3rKdHJ776i5WM+08MKTxBsmNO2VrRUfYg7YB3aWVAdn"
+  src="https://cdn.jsdelivr.net/npm/@edgeonline/fynch@0.4.0/dist/fynch.js"
+  integrity="sha384-7sY+2X9QDwvn0UBAib3UdL2kd4n3t+dMfUf4Cb3CkvUpXHgYlhAeOc/CMBegQouJ"
   crossorigin="anonymous"
 ></script>
 
 <!-- unpkg works too (same file, same integrity hash) -->
 <script
   defer
-  src="https://unpkg.com/@edgeonline/fynch@0.3.0/dist/fynch.js"
-  integrity="sha384-vVtPv/Zvx3AnjrXoWRgwI3rKdHJ776i5WM+08MKTxBsmNO2VrRUfYg7YB3aWVAdn"
+  src="https://unpkg.com/@edgeonline/fynch@0.4.0/dist/fynch.js"
+  integrity="sha384-7sY+2X9QDwvn0UBAib3UdL2kd4n3t+dMfUf4Cb3CkvUpXHgYlhAeOc/CMBegQouJ"
   crossorigin="anonymous"
 ></script>
 ```
