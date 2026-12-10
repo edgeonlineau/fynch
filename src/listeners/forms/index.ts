@@ -1,6 +1,7 @@
 import { registerWithRetry } from '../../utilities/register-with-retry';
 import { register as contactForm7 } from './contact-form-7';
 import { register as duda } from './duda';
+import { register as dynamics } from './dynamics';
 import { register as hubspotV3 } from './hubspot-v3';
 import { register as hubspotV4 } from './hubspot-v4';
 import { register as typeform } from './typeform';
@@ -22,6 +23,7 @@ hubspotV3();
 hubspotV4();
 typeform();
 monday();
+dynamics();
 squarespace();
 zoho();
 

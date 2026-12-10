@@ -318,6 +318,7 @@ underlying platform exposes them.
 | `hubspot-v4`     | HubSpot Forms (v4) |
 | `ninja-forms`    | Ninja Forms        |
 | `monday`         | Monday WorkForms   |
+| `dynamics`       | Dynamics 365 Forms |
 | `typeform`       | Typeform           |
 | `squarespace`    | Squarespace Forms  |
 | `zoho`           | Zoho Forms         |
